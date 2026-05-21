@@ -1,0 +1,22 @@
+<div class="container mt-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><%= @articles.title %></h1>
+    <%= link_to edit_article_path(@article.id), class: 'btn btn-light btn-sm border' do %>
+      <i class="fa fa-pencil"></i> Edit this article
+    <% end %>
+  </div>
+
+
+  <p class="well"><%= @article.details %></p>
+
+  <% if @article.completed %>
+    <i class="fa fa-check-square-o"></i> This article is completed
+  <% else %>
+    <i class="fa fa-square-o"></i> This article is not completed yet
+  <% end %>
+
+  <hr>
+  <%= link_to articles_path do %>
+    <i class="fa-solid fa-arrow-rotate-left"></i> Back to list
+  <% end %>
+</div>
